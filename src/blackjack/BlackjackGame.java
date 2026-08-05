@@ -35,4 +35,32 @@ public class BlackjackGame {
         System.out.println("Value: " + playerHand.getValue());
     }
     
+    public void playerHit() {
+        playerHand.addCard(deck.drawCard());
+    }
+
+    public boolean playerIsBust() {
+        return playerHand.getValue() > 21;
+    }
+
+    public void dealerHit() {
+        while (dealerHand.getValue() < 17) {
+            dealerHand.addCard(deck.drawCard());
+        }
+    }
+
+    public void printResult() {
+        int playerValue = playerHand.getValue();
+        int dealerValue = dealerHand.getValue();
+        
+        if (playerValue > 21) {
+            System.out.println("You bust! Dealer wins.");
+        } else if (dealerValue > 21) {
+            System.out.println("Dealer goes bust! You win :)");
+        } else if (playerValue > dealerValue) {
+            System.out.println("You win!");
+        } else if (dealerValue > playerValue) {
+            System.out.println("Dealer wins!");
+        } else System.out.println("It's a tie :/");
+    }
 }
