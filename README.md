@@ -13,10 +13,10 @@ A command-line blackjack game written in Java.
 - Win, loss, tie, and bust detection
 
 ## Run
-
+```bash
 javac -d out src/blackjack/*.java
 java -cp out blackjack.Main
-
+```
 ## Controls
 
 - `h` or `hit`
