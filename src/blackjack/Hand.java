@@ -35,6 +35,10 @@ public class Hand {
         return total;
     }
 
+    public boolean isBlackjack() {
+        return cards.size() == 2 && getValue() == 21;
+    }
+
     public void clear() {
         cards.clear();
     }

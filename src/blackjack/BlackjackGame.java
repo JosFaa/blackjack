@@ -5,12 +5,19 @@ public class BlackjackGame {
     private final Hand dealerHand = new Hand();
     private final Hand playerHand = new Hand();
 
+    public BlackjackGame() {
+        deck.shuffle();
+    }
+    
     public void startRound() {
         playerHand.clear();
         dealerHand.clear();
 
-        deck = new Deck();
-        deck.shuffle();
+        if (deck.getRemainingCards() < 15) {
+            deck = new Deck();
+            deck.shuffle();
+            System.out.println("Deck has been shuffled.");
+        }
 
         for (int i = 0; i < 2; i++) {
             dealerHand.addCard(deck.drawCard());
@@ -49,11 +56,25 @@ public class BlackjackGame {
         }
     }
 
+    public boolean playerHas21() {
+        return playerHand.getValue() == 21;
+    }
+
+    public boolean hasBlackjack() {
+        return playerHand.isBlackjack() || dealerHand.isBlackjack();
+    }
+
     public void printResult() {
         int playerValue = playerHand.getValue();
         int dealerValue = dealerHand.getValue();
         
-        if (playerValue > 21) {
+        if (playerHand.isBlackjack() && dealerHand.isBlackjack()) {
+            System.out.println("Both have blackjack! It's a tie.");
+        } else if (playerHand.isBlackjack()) {
+            System.out.println("Blackjack! You win!");
+        } else if (dealerHand.isBlackjack()) {
+            System.out.println("Dealer has blackjack! Dealer wins.");
+        } else if (playerValue > 21) {
             System.out.println("You bust! Dealer wins.");
         } else if (dealerValue > 21) {
             System.out.println("Dealer goes bust! You win :)");
